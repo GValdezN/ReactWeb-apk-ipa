@@ -34,12 +34,14 @@ jobs:
 
   ios:
     if: inputs.ios
-    runs-on: macos-latest
+    # Capacitor 9 se prueba con Xcode 27.
+    runs-on: xcode-27
     env:
       IOS_CERTIFICATE_P12: ${{ secrets.IOS_CERTIFICATE_P12 }}
       IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
       IOS_PROFILE: ${{ secrets.IOS_PROFILE }}
     steps:
+      - run: xcodebuild -downloadPlatform iOS
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }

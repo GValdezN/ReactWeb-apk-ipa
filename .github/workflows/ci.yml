@@ -47,9 +47,10 @@ jobs:
       - run: scripts/check-ios-template.sh
 
   ipa-sin-firmar:
-    # Compila el ejemplo con Xcode de verdad, en una máquina de GitHub.
-    runs-on: macos-latest
+    # Compila el ejemplo con Xcode de verdad, en una máquina de GitHub. Capacitor 9 se prueba con Xcode 27.
+    runs-on: xcode-27
     steps:
+      - run: xcodebuild -downloadPlatform iOS
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
