@@ -64,12 +64,12 @@ SvelteKit con `adapter-static` se detecta, pero no se compiló ningún ejemplo.
 | --- | --- |
 | Ubuntu 24.04, Node 22 y 24 | Verificado |
 | Contenedor `node:24-trixie-slim` | Verificado: instala la CLI y genera un APK. La construcción de `docker/Dockerfile` no se completó aquí por el certificado de esta red |
-| Windows | No ejecutado. El código lo contempla y hay un flujo de CI preparado |
+| Windows | Parcial: las pruebas automáticas pasan en GitHub Actions. Falta usar la CLI con un teléfono |
 | WSL2 | Simulado (uso de `adb.exe` y rutas) |
-| macOS | No ejecutado |
+| macOS | Parcial: las pruebas automáticas pasan en GitHub Actions |
 | iPadOS como destino | No ejecutado. La plantilla lo declara |
 
-Los flujos de GitHub Actions no se han ejecutado: el código no se subió a ningún repositorio.
+En GitHub Actions pasan las pruebas unitarias y simuladas en Ubuntu, Windows y macOS, y la compilación del APK real en Ubuntu. El trabajo que compila el IPA sin firmar con Xcode todavía no ha llegado a ejecutarse: GitHub no tuvo un Mac libre.
 
 ## Pruebas exigidas
 

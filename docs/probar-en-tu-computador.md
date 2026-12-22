@@ -10,7 +10,7 @@ Esto es lo que no se pudo hacer en la nube, porque no hay teléfono, Mac ni cuen
 4. Instala la CLI desde la carpeta donde guardaste el paquete:
 
    ```powershell
-   npm install -g .\universal-mobile-cli-0.2.0.tgz
+   npm install -g .\universal-mobile-cli-0.2.1.tgz
    ```
 
 5. Conecta el teléfono, desbloquéalo, acepta el aviso y revisa que aparezca como **listo**:

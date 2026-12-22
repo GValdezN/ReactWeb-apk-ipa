@@ -11,7 +11,7 @@ mobile run --usb      # compila, instala y abre en el teléfono conectado
 
 Reconoce React, Vue y Svelte con Vite, Angular, Next.js con exportación estática, HTML suelto, PWA y sitios remotos.
 
-> **Estado: 0.2.0.** El APK del motor ligero se compila de verdad y pasa las herramientas de Android.
+> **Estado: 0.2.1.** El APK del motor ligero se compila de verdad y pasa las herramientas de Android.
 > Nada se ha probado todavía en un teléfono, y no se ha generado ningún IPA real.
 > El detalle, sin adornos, está en [docs/compatibilidad.md](docs/compatibilidad.md).
 
@@ -20,7 +20,7 @@ Reconoce React, Vue y Svelte con Vite, Angular, Next.js con exportación estáti
 Necesitas Node.js 22.12 o superior (24 si vas a usar Capacitor). Todavía no está publicada en npm: se instala desde el archivo `.tgz`.
 
 ```bash
-npm install -g ./universal-mobile-cli-0.2.0.tgz
+npm install -g ./universal-mobile-cli-0.2.1.tgz
 ```
 
 El `./` importa: sin él, npm cree que es un repositorio de GitHub. También están `scripts/install.sh` y `scripts/install.ps1`.

@@ -1,5 +1,5 @@
 # Copia este archivo a .github/workflows/ de TU proyecto web.
-# Deja el paquete de la CLI en tools/universal-mobile-cli-0.2.0.tgz (todavía no está publicada en npm).
+# Deja el paquete de la CLI en tools/universal-mobile-cli-0.2.1.tgz (todavía no está publicada en npm).
 # El IPA se compila en una máquina macOS de GitHub, no en tu computador: el manifiesto lo registra así.
 name: App móvil
 
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm ci
-      - run: npm install -g ./tools/universal-mobile-cli-0.2.0.tgz
+      - run: npm install -g ./tools/universal-mobile-cli-0.2.1.tgz
       - run: mobile build android
       - uses: actions/upload-artifact@v4
         with: { name: android, path: mobile-dist }
@@ -46,7 +46,7 @@ jobs:
       - run: npm ci
       # El motor de Xcode usa Capacitor: estos tres paquetes deben estar en tu package.json.
       - run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/ios
-      - run: npm install -g ./tools/universal-mobile-cli-0.2.0.tgz
+      - run: npm install -g ./tools/universal-mobile-cli-0.2.1.tgz
       # Sin estos secretos el IPA sale SIN FIRMAR. Certificado y perfil van en base64.
       - name: Preparar certificado y perfil
         if: env.IOS_CERTIFICATE_P12 != ''

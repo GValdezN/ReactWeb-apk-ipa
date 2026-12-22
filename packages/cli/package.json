@@ -1,6 +1,6 @@
 {
   "name": "universal-mobile-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "CLI que convierte proyectos web (React, Vue, Svelte, Angular, Next.js estático, HTML, PWA) en apps de Android e iOS",
   "type": "module",
   "license": "MIT",
