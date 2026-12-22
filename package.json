@@ -1,0 +1,49 @@
+{
+  "name": "universal-mobile-monorepo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Convierte proyectos web existentes en apps instalables para Android e iOS",
+  "license": "MIT",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit tests/simulated",
+    "test:artifacts": "vitest run tests/artifacts",
+    "schema": "node scripts/build.mjs --schema-only",
+    "pack:cli": "node scripts/build.mjs && cd packages/cli && npm pack --pack-destination ../../dist-packages --silent"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/node-forge": "^1.3.14",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "@universal-mobile/core": "workspace:*",
+    "@universal-mobile/framework-detector": "workspace:*",
+    "@universal-mobile/web-builder": "workspace:*",
+    "@universal-mobile/android-engine": "workspace:*",
+    "@universal-mobile/ios-engine": "workspace:*",
+    "@universal-mobile/signing-manager": "workspace:*",
+    "@universal-mobile/device-manager": "workspace:*",
+    "@universal-mobile/plugin-manager": "workspace:*",
+    "@universal-mobile/artifact-manager": "workspace:*",
+    "@universal-mobile/adapter-adb": "workspace:*",
+    "@universal-mobile/adapter-cordova": "workspace:*",
+    "@universal-mobile/adapter-go-ios": "workspace:*",
+    "@universal-mobile/adapter-xtool": "workspace:*",
+    "@universal-mobile/adapter-capacitor": "workspace:*",
+    "@universal-mobile/adapter-native-run": "workspace:*",
+    "@universal-mobile/adapter-goapk": "workspace:*",
+    "@universal-mobile/adapter-deploid": "workspace:*",
+    "universal-mobile-cli": "workspace:*"
+  }
+}

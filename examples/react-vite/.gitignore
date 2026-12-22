@@ -1,0 +1,8 @@
+# Universal Mobile CLI
+.mobile/
+mobile-dist/
+*.p12
+*.jks
+*.keystore
+*.p8
+*.mobileprovision

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push: { branches: [main] }
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test:unit
+
+  apk-real:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: sudo apt-get update && sudo apt-get install -y apksigner zipalign aapt
+      - run: pnpm install --frozen-lockfile
+      - run: npm ci
+        working-directory: examples/react-vite
+      - run: pnpm test:artifacts
+      - run: pnpm pack:cli
+      - run: node scripts/compat-matrix.mts
+      - uses: actions/upload-artifact@v4
+        with: { name: cli, path: dist-packages }
+
+  plantilla-ios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/check-ios-template.sh
+
+  ipa-sin-firmar:
+    # Compila el ejemplo con Xcode de verdad, en una máquina de GitHub.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile && pnpm build
+      - run: npm ci && npm install --no-save @capacitor/core@9 @capacitor/cli@9 @capacitor/ios@9
+        working-directory: examples/react-vite
+      - run: node ../../packages/cli/bin/mobile.js build ios --engine xcode --release
+        working-directory: examples/react-vite
+      - uses: actions/upload-artifact@v4
+        with: { name: ipa-sin-firmar, path: examples/react-vite/mobile-dist }

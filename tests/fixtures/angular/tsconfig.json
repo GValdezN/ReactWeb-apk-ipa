@@ -1,0 +1,1 @@
+{ "compilerOptions": { "strict": true, "target": "ES2022", "module": "preserve", "moduleResolution": "bundler", "experimentalDecorators": true, "importHelpers": true, "skipLibCheck": true }, "angularCompilerOptions": { "strictTemplates": true }, "files": ["src/main.ts"] }

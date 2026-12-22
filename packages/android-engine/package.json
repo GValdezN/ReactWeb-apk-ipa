@@ -1,0 +1,19 @@
+{
+  "name": "@universal-mobile/android-engine",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@universal-mobile/core": "workspace:*",
+    "@universal-mobile/signing-manager": "workspace:*",
+    "@universal-mobile/plugin-manager": "workspace:*",
+    "@universal-mobile/adapter-capacitor": "workspace:*",
+    "@universal-mobile/adapter-cordova": "workspace:*",
+    "@universal-mobile/adapter-deploid": "workspace:*",
+    "@universal-mobile/adapter-goapk": "workspace:*"
+  }
+}

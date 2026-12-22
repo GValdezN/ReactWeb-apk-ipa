@@ -1,0 +1,21 @@
+{
+  "$schema": "./mobile.config.schema.json",
+  "appName": "Demo React ⚛",
+  "appId": "cl.universalmobile.demo",
+  "version": "1.0.0",
+  "buildNumber": 1,
+  "platforms": [
+    "android"
+  ],
+  "web": {
+    "framework": "vite-react",
+    "buildCommand": "npm run build",
+    "webDir": "dist"
+  },
+  "android": {
+    "engine": "auto"
+  },
+  "ios": {
+    "engine": "auto"
+  }
+}

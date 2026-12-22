@@ -1,0 +1,25 @@
+node_modules/
+dist/
+dist-packages/
+mobile-dist/
+.mobile/
+*.log
+# Nunca se guardan claves ni certificados
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.p8
+*.cer
+.env
+.env.*
+# El de la demo solo trae una dirección pública
+!examples/react-vite/.env
+research/repos/
+.DS_Store
+
+packages/cli/assets/
+packages/cli/README.md
+packages/cli/LICENSE
+packages/cli/THIRD_PARTY_NOTICES.md

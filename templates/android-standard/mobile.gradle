@@ -1,0 +1,33 @@
+// Generado por Universal Mobile CLI. No lo edites: se reescribe con cada "mobile prepare" y "mobile build".
+//
+// Firma de producción. Los datos salen de android/keystore.properties, que Git ignora. La contraseña se toma de
+// storePassword en ese archivo o, si no está, de la variable de entorno que indica storePasswordEnv.
+
+def mobileKeys = new Properties()
+def mobileKeysFile = rootProject.file('keystore.properties')
+if (mobileKeysFile.exists()) {
+    mobileKeysFile.withReader('UTF-8') { mobileKeys.load(it) }
+}
+def mobileStoreFile = mobileKeys.getProperty('storeFile')
+def mobileStorePassword = mobileKeys.getProperty('storePassword') ?: System.getenv(mobileKeys.getProperty('storePasswordEnv') ?: 'MOBILE_ANDROID_STORE_PASSWORD')
+
+if (mobileStoreFile && rootProject.file(mobileStoreFile).exists() && mobileStorePassword) {
+    android {
+        signingConfigs {
+            release {
+                storeFile rootProject.file(mobileStoreFile)
+                storeType 'pkcs12'
+                storePassword mobileStorePassword
+                keyAlias mobileKeys.getProperty('keyAlias')
+                keyPassword mobileStorePassword
+            }
+        }
+        buildTypes {
+            release {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+} else {
+    logger.warn('Universal Mobile CLI: falta la clave de producción o su contraseña, así que la versión release saldrá SIN FIRMAR.')
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@universal-mobile/ios-engine",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@universal-mobile/core": "workspace:*",
+    "@universal-mobile/plugin-manager": "workspace:*",
+    "@universal-mobile/signing-manager": "workspace:*",
+    "@universal-mobile/adapter-capacitor": "workspace:*",
+    "@universal-mobile/adapter-xtool": "workspace:*"
+  }
+}

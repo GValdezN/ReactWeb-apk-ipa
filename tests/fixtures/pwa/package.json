@@ -1,0 +1,1 @@
+{ "name": "fixture-pwa", "private": true, "type": "module", "version": "1.0.0", "scripts": { "build": "vite build" }, "devDependencies": { "vite": "^8.4.5" } }

@@ -1,0 +1,46 @@
+{
+  "name": "universal-mobile-cli",
+  "version": "0.2.0",
+  "description": "CLI que convierte proyectos web (React, Vue, Svelte, Angular, Next.js estático, HTML, PWA) en apps de Android e iOS",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "mobile": "bin/mobile.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "cross-spawn": "^7.0.6",
+    "node-forge": "^1.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@universal-mobile/adapter-adb": "workspace:*",
+    "@universal-mobile/adapter-capacitor": "workspace:*",
+    "@universal-mobile/adapter-cordova": "workspace:*",
+    "@universal-mobile/adapter-deploid": "workspace:*",
+    "@universal-mobile/adapter-go-ios": "workspace:*",
+    "@universal-mobile/adapter-goapk": "workspace:*",
+    "@universal-mobile/adapter-native-run": "workspace:*",
+    "@universal-mobile/adapter-xtool": "workspace:*",
+    "@universal-mobile/android-engine": "workspace:*",
+    "@universal-mobile/artifact-manager": "workspace:*",
+    "@universal-mobile/core": "workspace:*",
+    "@universal-mobile/device-manager": "workspace:*",
+    "@universal-mobile/framework-detector": "workspace:*",
+    "@universal-mobile/ios-engine": "workspace:*",
+    "@universal-mobile/plugin-manager": "workspace:*",
+    "@universal-mobile/signing-manager": "workspace:*",
+    "@universal-mobile/web-builder": "workspace:*"
+  }
+}

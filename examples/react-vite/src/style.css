@@ -1,0 +1,9 @@
+:root { font: 17px/1.5 system-ui, sans-serif; color-scheme: light dark; }
+body { margin: 0; min-height: 100dvh; display: grid; }
+#root { display: grid; grid-template-rows: 1fr auto; }
+main { padding: 24px; display: grid; place-items: center; text-align: center; }
+button { font: inherit; padding: 10px 20px; border: 0; border-radius: 10px; background: #1f4e79; color: #fff; }
+nav { display: flex; border-top: 1px solid #8884; }
+nav a { flex: 1; padding: 14px; text-align: center; color: inherit; text-decoration: none; }
+nav a[aria-current] { font-weight: 700; color: #2f86c1; }
+#contador { font-size: 48px; margin: 0; }

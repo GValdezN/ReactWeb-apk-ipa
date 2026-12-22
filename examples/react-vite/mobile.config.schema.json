@@ -1,0 +1,207 @@
+{
+  "title": "Universal Mobile CLI",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "appId": {
+      "type": "string"
+    },
+    "version": {
+      "default": "1.0.0",
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d+){0,2}$"
+    },
+    "buildNumber": {
+      "default": 1,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2100000000
+    },
+    "platforms": {
+      "default": [
+        "android"
+      ],
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "android",
+          "ios"
+        ]
+      }
+    },
+    "icon": {
+      "description": "PNG cuadrado, idealmente de 1024x1024",
+      "type": "string"
+    },
+    "web": {
+      "type": "object",
+      "properties": {
+        "framework": {
+          "type": "string",
+          "enum": [
+            "vite-react",
+            "vite-vue",
+            "vite-svelte",
+            "vite",
+            "angular",
+            "next",
+            "static",
+            "url"
+          ]
+        },
+        "buildCommand": {
+          "default": null,
+          "description": "Comando que genera la web. null si no hay que compilar",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "webDir": {
+          "default": "dist",
+          "description": "Carpeta con index.html ya compilado",
+          "type": "string"
+        },
+        "url": {
+          "description": "Solo para framework \"url\": sitio remoto",
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "framework"
+      ],
+      "additionalProperties": false
+    },
+    "android": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "engine": {
+          "default": "auto",
+          "type": "string",
+          "enum": [
+            "auto",
+            "standard",
+            "lightweight",
+            "goapk",
+            "cordova",
+            "deploid"
+          ]
+        },
+        "minSdk": {
+          "default": 26,
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 9007199254740991
+        },
+        "targetSdk": {
+          "default": 35,
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 9007199254740991
+        },
+        "permissions": {
+          "default": [
+            "android.permission.INTERNET"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.]+$"
+          }
+        },
+        "signing": {
+          "type": "object",
+          "properties": {
+            "keystore": {
+              "type": "string",
+              "description": "Ruta a un almacén PKCS#12 (.p12, .keystore o .jks moderno)"
+            },
+            "alias": {
+              "type": "string"
+            },
+            "storePasswordEnv": {
+              "default": "MOBILE_ANDROID_STORE_PASSWORD",
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "keyPasswordEnv": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          },
+          "required": [
+            "keystore"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ios": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "engine": {
+          "default": "auto",
+          "type": "string",
+          "enum": [
+            "auto",
+            "xtool-capacitor",
+            "xtool-webview",
+            "xcode"
+          ]
+        },
+        "deploymentTarget": {
+          "default": "17.0",
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?$"
+        },
+        "teamId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{10}$"
+        },
+        "entitlements": {
+          "description": "Ruta a un archivo .entitlements",
+          "type": "string"
+        },
+        "provisioningProfile": {
+          "description": "Nombre del perfil para firma manual con Xcode",
+          "type": "string"
+        },
+        "signingCertificate": {
+          "description": "Nombre del certificado para firma manual con Xcode",
+          "type": "string"
+        },
+        "exportMethod": {
+          "default": "debugging",
+          "type": "string",
+          "enum": [
+            "debugging",
+            "release-testing",
+            "enterprise",
+            "app-store-connect"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "appName",
+    "appId",
+    "web"
+  ],
+  "additionalProperties": false
+}

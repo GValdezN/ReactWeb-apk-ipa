@@ -1,0 +1,8 @@
+version: 1
+bundleID: __APP_ID__
+product: MobileApp
+infoPath: Info.plist
+iconPath: AppIcon.png
+resources:
+  - www
+  - mobile.json

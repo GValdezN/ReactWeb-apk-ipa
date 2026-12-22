@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "projects": {
+    "demo": {
+      "projectType": "application", "root": "", "sourceRoot": "src",
+      "architect": { "build": { "builder": "@angular/build:application", "options": { "browser": "src/main.ts", "index": "src/index.html", "tsConfig": "tsconfig.json", "polyfills": [] }, "configurations": { "production": { "outputHashing": "all" } }, "defaultConfiguration": "production" } }
+    }
+  },
+  "cli": { "analytics": false }
+}

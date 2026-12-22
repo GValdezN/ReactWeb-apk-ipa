@@ -1,0 +1,14 @@
+{
+  "name": "@universal-mobile/core",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7",
+    "cross-spawn": "^7.0.6"
+  }
+}
