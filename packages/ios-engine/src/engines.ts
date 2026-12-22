@@ -1,6 +1,6 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { assetPath, assertInside, MobileError, replaceDir, runChecked, walkFiles, xmlEscape, type BuildContext, type BuiltArtifact, type Engine, type SigningState } from '@universal-mobile/core';
+import { assetPath, assertInside, MobileError, readText, replaceDir, runChecked, walkFiles, xmlEscape, type BuildContext, type BuiltArtifact, type Engine, type SigningState } from '@universal-mobile/core';
 import { installedVersion, missingPackages, nodeProblem, syncPlatform } from '@universal-mobile/adapter-capacitor';
 import { xtoolAdapter, xtoolBuild, xtoolLoggedIn } from '@universal-mobile/adapter-xtool';
 import { listNativePlugins, pluginConflicts } from '@universal-mobile/plugin-manager';
@@ -89,9 +89,9 @@ export function prepareCapacitorForXtool(ctx: BuildContext): string {
   replaceDir(src, dir, ctx.workDir);
   const project = join(dir, 'App.xcodeproj', 'project.pbxproj');
   if (!existsSync(project)) throw new MobileError('IOS_PROJECT', 'No encontré ios/App/App.xcodeproj.');
-  writeFileSync(project, setProjectVersion(removeStoryboard(readFileSync(project, 'utf8'), 'LaunchScreen.storyboard'), ctx.config.version, ctx.config.buildNumber));
+  writeFileSync(project, setProjectVersion(removeStoryboard(readText(project), 'LaunchScreen.storyboard'), ctx.config.version, ctx.config.buildNumber));
   const plist = join(dir, 'App', 'Info.plist');
-  writeFileSync(plist, useLaunchScreenDictionary(readFileSync(plist, 'utf8')));
+  writeFileSync(plist, useLaunchScreenDictionary(readText(plist)));
   rmSync(join(dir, 'App', 'Base.lproj', 'LaunchScreen.storyboard'), { force: true });
   const left = [...readFileSync(project, 'utf8').matchAll(/\/\* ([^*/]+\.(?:storyboard|xib)) in Resources \*\//g)].map((m) => m[1]!);
   if (left.length) {

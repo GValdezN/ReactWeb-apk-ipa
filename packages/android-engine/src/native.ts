@@ -1,6 +1,6 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
-import { assetPath, httpHosts, MobileError, xmlEscape, type BuildContext, type MobileConfig } from '@universal-mobile/core';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { isAbsolute, join, relative, resolve } from 'node:path';
+import { assetPath, httpHosts, MobileError, readText, writeText, xmlEscape, type BuildContext, type MobileConfig } from '@universal-mobile/core';
 
 export interface AndroidAccess { permissions: string[]; features: string[] }
 
@@ -69,7 +69,7 @@ export function patchAppGradle(gradle: string, v: { appId: string; version: stri
 
 /** Revisa que el Gradle raíz y el de app/ calcen. Devuelve lo que esté roto. */
 export function gradleProblems(android: string): string[] {
-  const read = (...f: string[]): string => { const x = join(android, ...f); return existsSync(x) ? readFileSync(x, 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '') : ''; };
+  const read = (...f: string[]): string => { const x = join(android, ...f); return existsSync(x) ? readText(x).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '') : ''; };
   const root = read('build.gradle');
   const vars = read('variables.gradle');
   const app = read('app', 'build.gradle');
@@ -143,24 +143,21 @@ export function configureAndroid(ctx: BuildContext, keyAlias?: string): string[]
   const main = join(android, 'app', 'src', 'main');
   const touched: string[] = [];
   const write = (file: string, text: string): void => {
-    if (existsSync(file) && readFileSync(file, 'utf8') === text) return;
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, text);
-    touched.push(relative(ctx.projectDir, file).replace(/\\/g, '/'));
+    if (writeText(file, text)) touched.push(relative(ctx.projectDir, file).replace(/\\/g, '/'));
   };
   const read = (file: string): string => {
     if (!existsSync(file)) throw new MobileError('ANDROID_PROJECT', `Falta ${relative(ctx.projectDir, file)}.`, 'Si borraste algo de android/, borra la carpeta completa y repite el comando para crearla de nuevo.');
-    return readFileSync(file, 'utf8');
+    return readText(file);
   };
 
   const gradle = join(android, 'app', 'build.gradle');
   write(gradle, patchAppGradle(read(gradle), { appId: c.appId, version: c.version, build: c.buildNumber }));
-  write(join(android, 'app', 'mobile.gradle'), readFileSync(assetPath('android-standard', 'mobile.gradle'), 'utf8'));
+  write(join(android, 'app', 'mobile.gradle'), readText(assetPath('android-standard', 'mobile.gradle')));
   const s = c.android.signing;
   if (s) {
     const file = join(android, 'keystore.properties');
     const store = isAbsolute(s.keystore) ? s.keystore : resolve(ctx.projectDir, s.keystore);
-    write(file, keystoreProperties(existsSync(file) ? readFileSync(file, 'utf8') : '', { storeFile: store, keyAlias: keyAlias ?? s.alias ?? 'upload', storePasswordEnv: s.storePasswordEnv }));
+    write(file, keystoreProperties(existsSync(file) ? readText(file) : '', { storeFile: store, keyAlias: keyAlias ?? s.alias ?? 'upload', storePasswordEnv: s.storePasswordEnv }));
   }
 
   const access = androidAccess(c);
@@ -175,7 +172,7 @@ export function configureAndroid(ctx: BuildContext, keyAlias?: string): string[]
   allowMixedContent(join(main, 'assets', 'capacitor.config.json'), hosts.length > 0);
   if (api?.scope === 'lan') {
     const activity = findFile(join(main, 'java'), 'MainActivity.java');
-    const java = activity ? patchMainActivity(readFileSync(activity, 'utf8')) : null;
+    const java = activity ? patchMainActivity(readText(activity)) : null;
     if (activity && java) write(activity, java);
     else ctx.logger.warn('Tu MainActivity es propia: en Android 17 debe pedir el permiso ACCESS_LOCAL_NETWORK para llegar a la API de tu red local.');
   }

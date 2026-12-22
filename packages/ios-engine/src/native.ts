@@ -1,7 +1,7 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, relative } from 'node:path';
-import { httpHosts, MobileError, xmlEscape, type ApiEndpoint, type BuildContext, type MobileConfig } from '@universal-mobile/core';
+import { httpHosts, MobileError, readText, writeText, xmlEscape, type ApiEndpoint, type BuildContext, type MobileConfig } from '@universal-mobile/core';
 import { profileProblems, readProvisioningProfile, resolveEntitlements, type ProvisioningProfile } from '@universal-mobile/signing-manager';
 
 const MARK = '<!-- mobile: generado -->';
@@ -150,15 +150,13 @@ export function configureIos(ctx: BuildContext): string[] {
   for (const f of [plist, project]) if (!existsSync(f)) throw new MobileError('IOS_PROJECT', `Falta ${relative(ctx.projectDir, f)}.`, 'Si borraste algo de ios/, borra la carpeta completa y repite el comando para crearla de nuevo.');
   const touched: string[] = [];
   const write = (file: string, text: string): void => {
-    if (existsSync(file) && readFileSync(file, 'utf8') === text) return;
-    writeFileSync(file, text);
-    touched.push(relative(ctx.projectDir, file).replace(/\\/g, '/'));
+    if (writeText(file, text)) touched.push(relative(ctx.projectDir, file).replace(/\\/g, '/'));
   };
-  write(plist, patchInfoPlist(readFileSync(plist, 'utf8'), c, ctx.api, (m) => ctx.logger.warn(m)));
+  write(plist, patchInfoPlist(readText(plist), c, ctx.api, (m) => ctx.logger.warn(m)));
   const s = iosSigning(ctx.projectDir, c);
   const ent = resolveEntitlements(ctx.projectDir, c);
-  if (ent) write(join(app, 'App', 'App.entitlements'), readFileSync(ent, 'utf8'));
-  write(project, setTargetSettings(readFileSync(project, 'utf8'), {
+  if (ent) write(join(app, 'App', 'App.entitlements'), readText(ent));
+  write(project, setTargetSettings(readText(project), {
     PRODUCT_BUNDLE_IDENTIFIER: c.appId, MARKETING_VERSION: c.version, CURRENT_PROJECT_VERSION: String(c.buildNumber),
     ...(ent ? { CODE_SIGN_ENTITLEMENTS: 'App/App.entitlements' } : {}),
     ...(s.teamId ? { DEVELOPMENT_TEAM: s.teamId, CODE_SIGN_STYLE: s.profile ? 'Manual' : 'Automatic' } : {}),

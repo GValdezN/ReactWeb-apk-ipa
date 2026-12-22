@@ -12,7 +12,7 @@ const fixture = join(import.meta.dirname, '../fixtures/capacitor');
 let dir: string;
 beforeEach(() => { dir = tmp(); cpSync(fixture, dir, { recursive: true }); });
 const put = (f: string, c: string): void => { mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), c, 'latin1'); };
-const get = (f: string): string => readFileSync(join(dir, f), 'utf8');
+const get = (f: string): string => readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n');
 
 const all = { camera: 'Para "fotos" & videos', microphone: 'Para notas', location: 'Para el mapa' };
 function ctx(input: Partial<MobileConfigInput> = {}, url?: string): BuildContext {
@@ -101,7 +101,7 @@ describe('android/', () => {
   it('la firma apunta a la clave, no escribe la contraseña y conserva la que puso el usuario', () => {
     configureAndroid(ctx({ android: { signing: { keystore: 'signing/android/up.p12', alias: 'upload' } } }));
     const k = get('android/keystore.properties');
-    expect(k).toContain(`storeFile=${join(dir, 'signing/android/up.p12')}`);
+    expect(k).toContain(`storeFile=${join(dir, 'signing/android/up.p12').replace(/\\/g, '/')}`);
     expect(k).not.toMatch(/^storePassword=/m);
     const again = keystoreProperties(`${k}storePassword=mía\n`, { storeFile: 'C:\\claves\\up.p12', keyAlias: 'x', storePasswordEnv: 'PW' });
     expect(again).toMatch(/^storeFile=C:\/claves\/up\.p12$/m);
@@ -156,4 +156,17 @@ describe('ios/', () => {
     installProfile({ ...c, host: 'macos' }, s, dir);
     expect(readFileSync(join(dir, 'Library/Developer/Xcode/UserData/Provisioning Profiles/AAAA-1.mobileprovision'), 'latin1')).toContain('AAAA-1');
   });
+});
+
+it('con archivos CRLF, como los deja Git en Windows, configura igual y conserva los saltos de línea', () => {
+  const files = ['android/app/build.gradle', 'android/variables.gradle', 'android/build.gradle', 'android/app/src/main/AndroidManifest.xml', 'android/app/src/main/java/com/getcapacitor/myapp/MainActivity.java', 'ios/App/App/Info.plist', 'ios/App/App.xcodeproj/project.pbxproj'];
+  for (const f of files) writeFileSync(join(dir, f), get(f).replace(/\n/g, '\r\n'));
+  const c = ctx({ version: '2.0.0' }, 'http://192.168.1.20:3000');
+  configureAndroid(c);
+  configureIos(c);
+  for (const f of files) expect(readFileSync(join(dir, f), 'utf8')).not.toMatch(/[^\r]\n/);
+  expect(get('android/app/build.gradle')).toContain('targetSdkVersion rootProject.ext.targetSdkVersion');
+  expect(get('ios/App/App.xcodeproj/project.pbxproj')).toContain('MARKETING_VERSION = 2.0.0;');
+  expect(gradleProblems(join(dir, 'android'))).toEqual([]);
+  expect([...configureAndroid(c), ...configureIos(c)]).toEqual([]);
 });

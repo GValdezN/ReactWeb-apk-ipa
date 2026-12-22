@@ -1,5 +1,5 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { join, relative, resolve, sep } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 
 export interface WalkedFile { path: string; rel: string }
 
@@ -22,6 +22,21 @@ export function walkFiles(root: string, ignore: (rel: string) => boolean = () =>
 export function readJson<T = Record<string, unknown>>(file: string): T | null {
   if (!existsSync(file)) return null;
   try { return JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) as T; } catch { return null; }
+}
+
+/** Lee texto con saltos de línea LF. En Windows, Git puede dejar los archivos del proyecto con CRLF. */
+export function readText(file: string): string {
+  return readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+}
+
+/** Escribe solo si cambia el contenido, y conserva CRLF si el archivo ya lo usaba. Devuelve si escribió. */
+export function writeText(file: string, text: string): boolean {
+  const before = existsSync(file) ? readFileSync(file, 'utf8') : null;
+  const after = before?.includes('\r\n') ? text.replace(/\r?\n/g, '\r\n') : text;
+  if (before === after) return false;
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, after);
+  return true;
 }
 
 /** Reemplaza una carpeta generada. Solo acepta rutas dentro de la carpeta de trabajo dada. */
